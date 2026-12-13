@@ -11,51 +11,87 @@
   <header>
     <p class="eyebrow">pmosh</p>
     <h1>Privacy Policy</h1>
-    <p class="tagline">Effective October 4, 2026 (adds the optional pmosh account, version 1.5.0).</p>
+    <p class="tagline">Effective December 13, 2026. It describes the app as of version 1.5.62.</p>
   </header>
 
   <h2>Summary</h2>
-  <p>pmosh does not collect, store, or transmit any personal data to us. There is no pmosh server, no analytics, no tracking, no third-party services, and no advertising. pmosh connects only to servers you explicitly configure, over SSH, using a key generated on your device. If you choose to create a pmosh account (Sign in with Apple), your settings and that key move between your own Apple devices through your own iCloud &mdash; never through us.</p>
+  <p>pmosh has no analytics, no advertising and no tracking. It connects over SSH to the server you enter in setup. Once after each start it reads one small file from this website, which says where problem reports go. Nothing is sent to the developer unless you tap Send on a problem report. If you create the optional pmosh account (Sign in with Apple), your settings and your key move between your own Apple devices through your own iCloud, which we cannot read.</p>
 
-  <h2>What pmosh stores on your device</h2>
-  <p>When you add a server, pmosh stores the following on your device only:</p>
+  <h2>What pmosh keeps on your device</h2>
   <ul>
-    <li>The hostname and username you enter, saved locally via iOS <code>UserDefaults</code>.</li>
-    <li>An ed25519 keypair, generated on your device. The private key is stored in the iOS Keychain and, unless you create a pmosh account, never leaves your device. You are responsible for authorizing the public key on your own server; pmosh does not transmit it anywhere on your behalf.</li>
-    <li>Your key-row layout, the two behavior toggles, and the fingerprints of server keys you have connected to (so a changed server key is detected).</li>
+    <li>The host, port and username you enter, the tmux session name, your key rows and your settings.</li>
+    <li>An ed25519 key pair made on your device. Its private key is kept in the iOS Keychain and, unless you create a pmosh account, does not leave your device.</li>
+    <li>The fingerprints of the server keys you have connected to, so that a changed server key is noticed.</li>
+    <li>pmosh's own log: lines on connects, sizes and timings.</li>
+    <li>Problem reports you have sent that are still waiting for a connection.</li>
+    <li>Three things the app uses to decide when to ask for a rating: the first three calendar days on which a tab attached, how many times (up to 8) the app came to the front and a tab attached, and which version of the app asked.</li>
   </ul>
-  <p>This data lives in the app's sandbox on your device. We do not have access to it.</p>
+  <p>These are in the app's own storage on your device. We cannot read them.</p>
+
+  <h2>What goes to your server</h2>
+  <p>pmosh connects over SSH to the host and username you enter. It signs in with the key made on your device. You add its public key to your server yourself, or you type the account's password once in setup: pmosh then signs in with the password one time and runs one command that adds the device's public key to <code>~/.ssh/authorized_keys</code>. The password is not saved.</p>
+  <p>Over that SSH connection go:</p>
+  <ul>
+    <li>what you type and paste into a tab (its output comes back over the same connection);</li>
+    <li>the photos you send with the camera and photos keys, and pictures you paste or drop into a tab, into <code>~/.pmosh/inbox</code> on your server;</li>
+    <li>the app's own small programs that list your Claude Code chats and models, run with the server's python3 each time and not installed;</li>
+    <li>in the environment of each tab's tmux session, so that programs on your server can read them: the app's version, the device model and the iOS version, the address problem reports go to, and the addresses of two pages of this website (how to report a problem, and a guide for programs);</li>
+    <li>the app's settings, in a tmux option of each tab's session.</li>
+  </ul>
+  <p>There is no pmosh service between your device and your server.</p>
+
+  <h2>What pmosh reads from this website</h2>
+  <p>The first time the app comes to the front after each start, it reads one small file, <a href="report.json">report.json</a>, from this website. The file says where problem reports go. The request carries pmosh's version, your device model and your iOS version. This website is hosted by GitHub Pages, so the request reaches GitHub from your device's internet address, as any web request does. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> covers what GitHub does with it. We get no log of these requests from GitHub.</p>
+
+  <h2>Problem reports</h2>
+  <p>A problem report leaves your device only when you tap <strong>Send</strong>, whether you wrote it in Settings &rarr; Report a problem or a program in a tab drafted it. A report carries:</p>
+  <ul>
+    <li>what you or the program in the tab wrote in it;</li>
+    <li>pmosh's version and build, the device model (such as <code>iPhone16,1</code>) and the iOS version;</li>
+    <li>the kind of connection (<code>ssh</code>), with its round-trip time and number of reconnects when the app has them;</li>
+    <li>the kind of network the device is on (Wi-Fi, the cellular generation such as LTE or 5G, wired, VPN or offline, and whether iOS marks it metered or low-data);</li>
+    <li>if you leave the option on, the last 24,000 characters of pmosh's own log: lines on connects, sizes and timings, some of which name your server's address and a tab's session.</li>
+  </ul>
+  <p>The report goes over HTTPS to the developer's intake, at the address the file above names. Today that is a Cloudflare address: Cloudflare's network carries the report to a computer the developer owns, and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a> covers what Cloudflare does with the request.</p>
+  <p>On that computer the report is kept as a file: the report's text and fields, the time it arrived, and the User-Agent line of the program that sent it (for the app: its version, the device model and the iOS version). The intake uses the internet address a report comes from to limit how many reports one address can send in an hour (12). Since December 13, 2026 it does not keep that address. Reports are read by the developer and the developer's own tools. They are not published.</p>
 
   <h2>The optional pmosh account (Sign in with Apple)</h2>
-  <p>Since version 1.5.0 you can sign in with Apple to make one pmosh follow you across your iPhones and iPads. The account is optional; every feature works without it.</p>
+  <p>Since version 1.5.0 you can sign in with Apple so that one pmosh setup follows you across your iPhones and iPads. The account is optional; every feature works without it.</p>
   <ul>
-    <li><strong>What we receive:</strong> nothing. Sign in with Apple hands the app an opaque, app-specific identifier and (the first time) your name. Both stay on your devices and in your iCloud. pmosh runs no server, so there is nowhere for them to be sent, and we cannot see who has an account.</li>
-    <li><strong>What syncs, and how:</strong> your host, port, username, tmux session name, key-row layout, the behavior toggles and your pinned server-key fingerprints are stored in iCloud key-value storage, namespaced by a hash of that identifier. Your SSH private key is stored as a synchronizable item in iCloud Keychain, which Apple end-to-end encrypts between your devices. All of this is your own iCloud account, governed by <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>; we have no access to it.</li>
+    <li><strong>What we receive:</strong> nothing. Sign in with Apple hands the app an app-specific identifier and (the first time) your name. Both stay on your devices and in your iCloud. We cannot see who has an account.</li>
+    <li><strong>What syncs, and how:</strong> your host, port, username, tmux session name, key rows, settings and the fingerprints of your server keys are kept in iCloud key-value storage. Your SSH private key is kept as a synchronizable item in iCloud Keychain. All of this is your own iCloud account, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>; we cannot read it.</li>
     <li><strong>Signing out</strong> leaves the account's data in your iCloud and returns the device to its own key.</li>
     <li><strong>Deleting the account</strong> (Settings &rarr; Account &rarr; Delete account) removes the account's data from iCloud key-value storage and the shared key from iCloud Keychain, and signs every device out. To also withdraw pmosh's Sign in with Apple grant, use iOS Settings &rarr; your name &rarr; Sign in with Apple.</li>
   </ul>
 
-  <h2>What pmosh does NOT do</h2>
+  <h2>Apple</h2>
+  <p>pmosh Pro is bought through the App Store, so Apple handles the payment. Handing a tab to another of your devices goes through Apple's Handoff. The request for a rating is Apple's own, and iOS decides whether it is shown.</p>
+  <p>Apple gives every developer figures about their app: downloads and purchases, and, from people who chose in iOS Settings to share analytics with app developers, how often the app was opened and its crash reports. pmosh's developer receives those figures from Apple. <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a> covers them.</p>
+
+  <h2>What pmosh does not have</h2>
   <ul>
-    <li>It does not transmit any data to us, our team, or any third party.</li>
-    <li>It does not use analytics, telemetry, or crash reporting.</li>
-    <li>It does not require an account, email, password, or sign-in. The optional account requests only your name and uses your own iCloud.</li>
-    <li>It does not contain advertising or trackers.</li>
-    <li>It does not connect to any server other than the ones you configure.</li>
+    <li>No analytics, telemetry or crash reporting of its own.</li>
+    <li>No advertising and no trackers.</li>
+    <li>No account that you must create. The optional account asks Apple only for your name and uses your own iCloud.</li>
   </ul>
 
-  <h2>How the connection works</h2>
-  <p>pmosh connects via SSH only to the hostname and username you specify. Authentication uses the ed25519 keypair generated on your device; you authorize the public key manually on your own server. Terminal content &mdash; everything you see and type &mdash; flows directly between your device and your server over that SSH connection. It does not pass through us or any intermediary.</p>
-
   <h2>Deletion</h2>
-  <p>There is nothing stored on our side to delete, because nothing is ever sent to a server we operate. To remove your local data, delete the app &mdash; iOS removes all local data and the device keypair with it.</p>
-  <p>If you created a pmosh account, delete it in the app (Settings &rarr; Account &rarr; Delete account); that removes its data from your iCloud and signs every device out. Deleting the app alone does not remove iCloud data.</p>
+  <ul>
+    <li><strong>On your device:</strong> delete the app to remove what it keeps in its own storage. A new install makes a new key pair.</li>
+    <li><strong>On your server:</strong> the files under <code>~/.pmosh</code> and the device's line in <code>~/.ssh/authorized_keys</code> are yours to delete.</li>
+    <li><strong>The optional account:</strong> delete it in the app (Settings &rarr; Account &rarr; Delete account). That removes its data from your iCloud and signs every device out. Deleting the app alone does not remove iCloud data.</li>
+    <li><strong>Problem reports you sent:</strong> they are kept until the developer deletes them. To have one deleted, write to the address on the <a href="support.html">support page</a> and give the report's id, which the app shows after sending.</li>
+  </ul>
 
   <h2>Children</h2>
   <p>pmosh is not directed at children under 13.</p>
 
   <h2>Changes</h2>
-  <p>If we ever change how the app handles data, this page will be updated and dated.</p>
+  <ul>
+    <li><strong>December 13, 2026:</strong> this page now describes what the app reads from this website and what a problem report sends. The app has had both since version 1.5.6. The page of October 4, 2026 did not describe them. From this day the report intake no longer keeps the internet address a report came from.</li>
+    <li><strong>October 4, 2026:</strong> the optional pmosh account (version 1.5.0).</li>
+  </ul>
+  <p>When the app changes what it sends, this page is changed and dated.</p>
 
   <h2>Contact</h2>
   <p>Questions? See the <a href="support.html">support page</a>.</p>
